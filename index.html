@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpg" href="./assets/logo.png">
+    <title>ZYRO | Fashion Online Shopping</title>
+    <link rel="icon" type="image/jpg" href="./assets/images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/2fdb028b69.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+
+    <div class="cursor-dot" id="dot"></div>
+    <div class="cursor-ring" id="ring"></div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"><span class="toast-icon">✦</span><span id="toastMsg">Added to bag</span></div>
+
+    <!-- CART -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Bag</h3>
+            <button class="cart-close" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <p style="color:var(--text-3);font-size:13px;text-align:center;padding:48px 0;font-weight:300;">Your bag is
+                beautifully empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="nav-logo">ZYR<span>O</span></a>
+        <ul class="nav-links">
+            <li><a href="#">New</a></li>
+            <li><a href="#">Women</a></li>
+            <li><a href="#">Men</a></li>
+            <li><a href="#">Accessories</a></li>
+            <li><a href="#">Sale</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="nav-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button class="nav-btn"><i class="fa-regular fa-heart"></i></button>
+            <button class="cart-pill" onclick="toggleCart()">
+                <i class="fa-solid fa-suitcase-rolling"></i>
+                <div class="cart-count-badge" id="cartCount"></div>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-layout">
+            <div class="hero-content">
+                <div class="hero-tag">New Collection — SS 2026</div>
+                <h1 class="hero-title">Modern elegance<br>crafted for everyday<em>confidence.</em></h1>
+                <p class="hero-desc">Clean silhouettes, refined textures, and effortless elegance.
+                    Step into a world where fashion feels natural and timeless.</p>
+                <div class="hero-ctas">
+                    <button class="btn-filled"
+                        onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+                    <button class="btn-glass">View Lookbook →</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card-main">
+                    <div class="hero-card-badge">Trending</div>
+                    <div class="hero-emoji-big">🧥</div>
+                    <div class="hero-card-label">Structured Overcoat</div>
+                    <div class="hero-card-price">$1,290</div>
+                </div>
+                <div class="hero-mini-card">
+                    <div class="mini-emoji">👗</div>
+                    <div class="mini-info">
+                        <div class="mini-name">Silk Drape Dress</div>
+                        <div class="mini-stars">★★★★★</div>
+                        <div class="mini-price">$680</div>
+                    </div>
+                </div>
+                <div class="hero-mini-card">
+                    <div class="mini-emoji">👟</div>
+                    <div class="mini-info">
+                        <div class="mini-name">Cloud Sneakers</div>
+                        <div class="mini-stars">★★★★☆</div>
+                        <div class="mini-price">$340</div>
+                    </div>
+                </div>
+                <div class="hero-mini-card">
+                    <div class="mini-emoji">💫</div>
+                    <div class="mini-info">
+                        <div class="mini-name">Free shipping</div>
+                        <div class="mini-price" style="color:var(--teal)">On orders $200+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker">
+        <div class="ticker-inner">
+            <div class="ticker-item">Complimentary gift wrapping on all orders</div>
+            <div class="ticker-item">Free returns within 30 days</div>
+            <div class="ticker-item">New arrivals every Thursday</div>
+            <div class="ticker-item">Free express shipping over $200</div>
+            <div class="ticker-item">Complimentary gift wrapping on all orders</div>
+            <div class="ticker-item">Free returns within 30 days</div>
+            <div class="ticker-item">New arrivals every Thursday</div>
+            <div class="ticker-item">Free express shipping over $200</div>
+        </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="categories reveal">
+        <div class="section-header-row">
+            <div>
+                <div class="section-label">Browse</div>
+                <h2 class="section-title">Shop by <em>Category</em></h2>
+            </div>
+            <a href="#" class="view-all-link">View All Categories</a>
+        </div>
+        <div class="cat-grid">
+            <div class="cat-card">
+                <div class="cat-glow"></div><span class="cat-emoji">👗</span>
+                <div class="cat-name">Womenswear</div>
+                <div class="cat-count">148 pieces</div>
+            </div>
+            <div class="cat-card">
+                <div class="cat-glow"></div><span class="cat-emoji">🧥</span>
+                <div class="cat-name">Menswear</div>
+                <div class="cat-count">96 pieces</div>
+            </div>
+            <div class="cat-card">
+                <div class="cat-glow"></div><span class="cat-emoji">👜</span>
+                <div class="cat-name">Bags</div>
+                <div class="cat-count">52 pieces</div>
+            </div>
+            <div class="cat-card">
+                <div class="cat-glow"></div><span class="cat-emoji">👟</span>
+                <div class="cat-name">Footwear</div>
+                <div class="cat-count">74 pieces</div>
+            </div>
+            <div class="cat-card">
+                <div class="cat-glow"></div><span class="cat-emoji">💍</span>
+                <div class="cat-name">Jewellery</div>
+                <div class="cat-count">38 pieces</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products reveal" id="shop">
+        <div class="products-inner">
+            <div class="section-header-row">
+                <div>
+                    <div class="section-label">Curated</div>
+                    <h2 class="section-title">New <em>Arrivals</em></h2>
+                </div>
+                <a href="#" class="view-all-link">See All Products</a>
+            </div>
+            <div class="filter-bar">
+                <button class="filter-pill active" onclick="filterProducts(this,'all')">All Pieces</button>
+                <button class="filter-pill" onclick="filterProducts(this,'women')">Women</button>
+                <button class="filter-pill" onclick="filterProducts(this,'men')">Men</button>
+                <button class="filter-pill" onclick="filterProducts(this,'accessories')">Accessories</button>
+                <button class="filter-pill" onclick="filterProducts(this,'sale')">On Sale</button>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-strip reveal">
+        <div class="stats-card">
+            <div class="stat-item">
+                <div class="stat-num">148K</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">12</div>
+                <div class="stat-label">Years of Excellence</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">400+</div>
+                <div class="stat-label">Unique Designs</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">98%</div>
+                <div class="stat-label">Satisfaction Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDITORIAL -->
+    <section class="editorial reveal">
+        <div class="editorial-visual">
+            <div class="ed-card-1"><span style="position:relative;z-index:1;font-size:96px">🧣</span></div>
+            <div class="ed-card-2">✨</div>
+            <div class="ed-float-tag">
+                <div class="stat-num" style="font-size:36px">ECO</div>
+                <div class="stat-label">Certified materials</div>
+            </div>
+        </div>
+        <div>
+            <div class="section-label">Our Craft</div>
+            <h2 class="section-title" style="margin-bottom:20px">Designed with <em>Intention</em></h2>
+            <p class="editorial-body">LUMÉ was founded on a single belief: that clothing should feel as effortless as
+                the body wearing it. Every garment begins as a sketch in our Paris studio, evolves through weeks of
+                material research, and is realised by the most skilled artisans in Italy.</p>
+            <ul class="features-list">
+                <li>
+                    <div class="feat-icon">🌿</div>Sustainably sourced natural fibres
+                </li>
+                <li>
+                    <div class="feat-icon">🧵</div>Handcrafted in European ateliers
+                </li>
+                <li>
+                    <div class="feat-icon">♻️</div>Zero-waste pattern cutting
+                </li>
+                <li>
+                    <div class="feat-icon">🔧</div>Lifetime garment repair service
+                </li>
+            </ul>
+            <button class="btn-filled">Discover Our Story</button>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter reveal">
+        <div class="newsletter-card">
+            <div class="section-label">Exclusive Access</div>
+            <h2 class="section-title" style="margin-bottom:12px">The Inner <em>Circle</em></h2>
+            <p class="newsletter-sub">First access to new collections. Private sale events. Stories from our ateliers.
+                No clutter — only what matters.</p>
+            <div class="email-row">
+                <input class="email-input" type="email" placeholder="Enter your email address" id="emailInput">
+                <button class="email-submit" onclick="subscribe()">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="nav-logo" style="font-size:24px">LUM<span style="color:var(--accent)">É</span></a>
+                <p class="footer-brand-text">A house of translucent luxury, crafted for those who move through the world
+                    with quiet confidence.</p>
+                <div class="social-row">
+                    <div class="social-pill"><a href="#"><i class="fa-brands fa-x-twitter"></i></a></div>
+                    <div class="social-pill"><a href="#"><i class="fa-brands fa-youtube"></i></a></div>
+                    <div class="social-pill"><a href="#"><i class="fa-brands fa-linkedin"></i></a></div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Womenswear</a></li>
+                    <li><a href="#">Menswear</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">Archive Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Ateliers</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Care Instructions</a></li>
+                    <li><a href="#">Repair Service</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 LUMÉ. All rights reserved.</p>
+            <div class="payment-badges">
+                <div class="pay-badge">Visa</div>
+                <div class="pay-badge">Mastercard</div>
+                <div class="pay-badge">Apple Pay</div>
+                <div class="pay-badge">PayPal</div>
+            </div>
+            <p style="display:flex;gap:20px"><a href="#" style="color:var(--text-3);text-decoration:none">Privacy</a><a
+                    href="#" style="color:var(--text-3);text-decoration:none">Terms</a></p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
